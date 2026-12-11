@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: news
+      POSTGRES_PASSWORD: news_local
+      POSTGRES_DB: news_bias
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - news_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U news -d news_bias"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  news_postgres:
