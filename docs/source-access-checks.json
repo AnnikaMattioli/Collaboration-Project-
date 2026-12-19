@@ -1,0 +1,131 @@
+[
+  {
+    "slug": "bbc",
+    "requested_url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+    "checked_at": "2026-12-19T10:01:56.251917+00:00",
+    "status_code": 200,
+    "final_url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+    "content_type": "text/xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 26
+  },
+  {
+    "slug": "guardian",
+    "requested_url": "https://www.theguardian.com/uk-news/rss",
+    "checked_at": "2026-12-19T10:01:56.252645+00:00",
+    "status_code": 200,
+    "final_url": "https://www.theguardian.com/uk-news/rss",
+    "content_type": "text/xml; charset=UTF-8",
+    "format": "rss",
+    "item_count": 45
+  },
+  {
+    "slug": "sky",
+    "requested_url": "https://feeds.skynews.com/feeds/rss/uk.xml",
+    "checked_at": "2026-12-19T10:01:56.252949+00:00",
+    "status_code": 200,
+    "final_url": "https://feeds.skynews.com/feeds/rss/uk.xml",
+    "content_type": "application/xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 10
+  },
+  {
+    "slug": "conversation",
+    "requested_url": "https://theconversation.com/uk/articles.atom",
+    "checked_at": "2026-12-19T10:01:56.608926+00:00",
+    "status_code": 200,
+    "final_url": "https://theconversation.com/uk/articles.atom",
+    "content_type": "application/atom+xml; charset=utf-8",
+    "format": "{http://www.w3.org/2005/Atom}feed",
+    "item_count": 50
+  },
+  {
+    "slug": "opendemocracy",
+    "requested_url": "https://www.opendemocracy.net/rss/",
+    "checked_at": "2026-12-19T10:01:56.615637+00:00",
+    "status_code": 200,
+    "final_url": "https://www.opendemocracy.net/rss/",
+    "content_type": "application/rss+xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 15
+  },
+  {
+    "slug": "independent",
+    "requested_url": "https://www.independent.co.uk/news/uk/rss",
+    "checked_at": "2026-12-19T10:01:56.627610+00:00",
+    "status_code": 200,
+    "final_url": "https://www.independent.co.uk/news/uk/rss",
+    "content_type": "text/xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 57
+  },
+  {
+    "slug": "ft",
+    "requested_url": "https://www.ft.com/rss/home/uk",
+    "checked_at": "2026-12-19T10:01:56.811759+00:00",
+    "status_code": 200,
+    "final_url": "https://www.ft.com/rss/home/uk",
+    "content_type": "text/xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 9
+  },
+  {
+    "slug": "telegraph",
+    "requested_url": "https://www.telegraph.co.uk/rss.xml",
+    "checked_at": "2026-12-19T10:01:56.821592+00:00",
+    "status_code": 200,
+    "final_url": "https://www.telegraph.co.uk/rss.xml",
+    "content_type": "text/xml; charset=utf-8",
+    "format": "rss",
+    "item_count": 120
+  },
+  {
+    "slug": "lse",
+    "requested_url": "https://blogs.lse.ac.uk/politicsandpolicy/feed/",
+    "checked_at": "2026-12-19T10:08:17.334637+00:00",
+    "status_code": 200,
+    "final_url": "https://blogs.lse.ac.uk/politicsandpolicy/feed/",
+    "content_type": "application/rss+xml; charset=UTF-8",
+    "format": "rss",
+    "item_count": 10,
+    "available_fields": [
+      "category",
+      "description",
+      "guid",
+      "link",
+      "pubDate",
+      "title",
+      "{com-wordpress:feed-additions:1}post-id",
+      "{http://purl.org/dc/elements/1.1/}creator",
+      "{http://purl.org/rss/1.0/modules/content/}encoded"
+    ],
+    "newest_published_at": "Fri, 18 Dec 2026 10:10:42 +0000"
+  },
+  {
+    "slug": "globalvoices",
+    "requested_url": "https://globalvoices.org/-/world/western-europe/united-kingdom/feed/",
+    "checked_at": "2026-12-19T10:08:17.487389+00:00",
+    "status_code": 200,
+    "final_url": "https://globalvoices.org/-/world/western-europe/united-kingdom/feed/",
+    "content_type": "application/rss+xml; charset=UTF-8",
+    "format": "rss",
+    "item_count": 15,
+    "available_fields": [
+      "category",
+      "description",
+      "enclosure",
+      "guid",
+      "link",
+      "pubDate",
+      "title",
+      "{http://purl.org/dc/elements/1.1/}creator",
+      "{http://purl.org/rss/1.0/modules/content/}encoded",
+      "{http://search.yahoo.com/mrss/}content",
+      "{http://www.itunes.com/dtds/podcast-1.0.dtd}author",
+      "{http://www.itunes.com/dtds/podcast-1.0.dtd}duration",
+      "{http://www.itunes.com/dtds/podcast-1.0.dtd}episodeType",
+      "{http://www.itunes.com/dtds/podcast-1.0.dtd}image"
+    ],
+    "newest_published_at": "Tue, 29 Sep 2026 00:00:00 +0000"
+  }
+]

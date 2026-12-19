@@ -1,5 +1,6 @@
 from alembic import context
 
+from app import models  # noqa: F401 -- register domain tables for autogeneration
 from app.db import Base, get_engine
 
 target_metadata = Base.metadata

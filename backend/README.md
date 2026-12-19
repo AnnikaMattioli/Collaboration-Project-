@@ -1,8 +1,9 @@
-# Backend — Phase 1
+# Backend — Phases 1–2
 
 Python 3.12, FastAPI, synchronous SQLAlchemy/psycopg, PostgreSQL 17 and Alembic.
-Only `GET /health` is implemented. Domain tables arrive in Phase 2.
-The initial migration deliberately establishes only Alembic's revision baseline.
+Only `GET /health` is implemented. Phase 2 adds the seven domain tables and an
+offline metadata seed. The initial migration establishes Alembic's revision baseline;
+the second migration creates domain tables.
 
 ## Local setup
 
@@ -27,6 +28,7 @@ cd backend
 cp .env.example .env
 uv sync --locked
 uv run alembic upgrade head
+uv run python -m app.seed
 uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -91,4 +93,37 @@ docker compose exec -T db dropdb -U news news_bias_phase1_check
 
 Use `docker compose stop db` to stop PostgreSQL while preserving data. Future schema
 changes use `uv run alembic revision --autogenerate -m "description"`; review generated
-migrations before applying them. No ingestion, ratings or analysis runs in Phase 1.
+migrations before applying them. No ingestion, ratings or analysis runs in Phases 1–2.
+
+## Phase 2 seed and database checks
+
+`uv run python -m app.seed` inserts or refreshes ten verified outlet metadata
+records by unique slug, preserving IDs and operator activation/clearance settings.
+It uses the checked-in `data/outlets.json`, makes no network calls, and creates no
+ratings or articles. Rerun it safely after migrations. LSE and Global Voices UK are
+eligible for attributed metadata reuse; eight other candidates remain inactive pending
+reuse clearance. See [source research](../docs/source-research.md).
+
+The database model and constraint decisions are in [data-model.md](../docs/data-model.md).
+No domain routes are enabled yet; James should continue to use the draft API mocks.
+
+Default `uv run pytest` runs smoke tests and **skips** the 13 PostgreSQL integration
+cases unless `TEST_DATABASE_URL` is provided. To run everything on a disposable
+database, from the repository root:
+
+```sh
+docker compose exec -T db createdb -U news news_bias_phase2_check
+cd backend
+DATABASE_URL=postgresql+psycopg://news:news_local@127.0.0.1:5432/news_bias_phase2_check uv run alembic upgrade head
+TEST_DATABASE_URL=postgresql+psycopg://news:news_local@127.0.0.1:5432/news_bias_phase2_check uv run pytest
+DATABASE_URL=postgresql+psycopg://news:news_local@127.0.0.1:5432/news_bias_phase2_check uv run alembic check
+cd ..
+docker compose exec -T db dropdb -U news news_bias_phase2_check
+```
+
+Never point these integration tests at a populated development/production database.
+They use transactions and savepoints, but assume empty domain tables. A failure must
+not be "fixed" by deleting real data. For rollback verification, run
+`alembic downgrade 0001_foundation` on the disposable database only, check that domain
+tables are gone, then `alembic upgrade head` and `alembic check` again. Downgrading
+Phase 2 drops all domain tables and their data.
