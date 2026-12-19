@@ -4,6 +4,10 @@ A web app that compares how UK news outlets cover the same stories, helping read
 
 Inspired by Ground News, built as a collaborative university project.
 
+Backend setup: [backend/README.md](backend/README.md). Initial frontend API contract:
+[docs/api-contract.md](docs/api-contract.md). Phase 1 implements `/health` only;
+the remaining endpoints are planned.
+
 ## What we’re building
 
 Users will be able to:
