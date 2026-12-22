@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel><title>Synthetic fixture only</title>
+  <item>
+    <title><![CDATA[  Transport &amp; <b>policy</b>  ]]></title>
+    <link>https://BLOGS.LSE.AC.UK:443/politicsandpolicy/example/?utm_source=test&amp;edition=uk#section</link>
+    <description><![CDATA[<p>A short <b>description</b>.</p><script>hidden()</script><p>Second paragraph.</p>]]></description>
+    <pubDate>Mon, 06 Jan 2020 10:00:00 +0100</pubDate><dc:creator>Alice Example</dc:creator>
+    <guid>example-first</guid>
+  </item>
+  <item><title>Repeated link</title>
+    <link>https://blogs.lse.ac.uk/politicsandpolicy/example/?edition=uk&amp;utm_medium=rss</link>
+    <pubDate>Mon, 06 Jan 2020 09:00:00 GMT</pubDate><dc:creator>Alice Example</dc:creator>
+  </item>
+  <item><title>Missing author</title><link>https://blogs.lse.ac.uk/politicsandpolicy/no-author/</link></item>
+  <item><dc:creator>Alice Example</dc:creator><link>https://blogs.lse.ac.uk/politicsandpolicy/no-title/</link></item>
+  <item><title>Unknown publication date</title>
+    <link>https://blogs.lse.ac.uk/politicsandpolicy/unknown-date/</link>
+    <pubDate>not a date</pubDate><dc:creator>Bob Example</dc:creator>
+    <content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/"><![CDATA[Full text MUST NOT be retained.]]></content:encoded>
+  </item>
+</channel></rss>

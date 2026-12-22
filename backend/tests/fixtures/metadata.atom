@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Synthetic fixture only</title>
+  <rights>Creative Commons Attribution, see our Attribution Policy for details.</rights>
+  <entry><title>Example UK report</title><id>fixture-atom-1</id>
+    <link rel="alternate" href="https://globalvoices.org/2020/01/06/example/?utm_source=fixture"/>
+    <link rel="license" href="https://creativecommons.org/licenses/by/3.0/"/>
+    <author><name>Chris Example</name></author><published>2020-01-06T10:00:00+02:00</published>
+    <summary type="html">A &lt;b&gt;short&lt;/b&gt; excerpt.</summary>
+  </entry>
+  <entry><title>Unsafe link</title><author><name>Chris Example</name></author>
+    <link href="javascript:alert(1)"/>
+  </entry>
+</feed>

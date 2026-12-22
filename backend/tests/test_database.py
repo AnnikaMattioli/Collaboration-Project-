@@ -1,13 +1,11 @@
 """Opt-in PostgreSQL integration tests; run only against a disposable test database."""
 
-import os
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
 
 from app.models import (
     Article,
@@ -19,19 +17,6 @@ from app.models import (
     StoryArticle,
 )
 from app.seed import seed_outlets
-
-
-@pytest.fixture
-def session():
-    url = os.environ.get("TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Set TEST_DATABASE_URL to a migrated, disposable PostgreSQL database")
-    engine = create_engine(url)
-    with engine.connect() as connection, connection.begin() as transaction:
-        with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
-            yield session
-        transaction.rollback()
-    engine.dispose()
 
 
 @pytest.fixture

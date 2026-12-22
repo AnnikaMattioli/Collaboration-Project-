@@ -1,9 +1,10 @@
-# Backend — Phases 1–2
+# Backend — Phases 1–3
 
 Python 3.12, FastAPI, synchronous SQLAlchemy/psycopg, PostgreSQL 17 and Alembic.
 Only `GET /health` is implemented. Phase 2 adds the seven domain tables and an
 offline metadata seed. The initial migration establishes Alembic's revision baseline;
 the second migration creates domain tables.
+Phase 3 adds the separate ingestion command; see [ingestion instructions](../docs/ingestion.md).
 
 ## Local setup
 
@@ -93,7 +94,8 @@ docker compose exec -T db dropdb -U news news_bias_phase1_check
 
 Use `docker compose stop db` to stop PostgreSQL while preserving data. Future schema
 changes use `uv run alembic revision --autogenerate -m "description"`; review generated
-migrations before applying them. No ingestion, ratings or analysis runs in Phases 1–2.
+migrations before applying them. Ingestion runs manually as a separate command in
+Phase 3; ratings and analysis remain planned.
 
 ## Phase 2 seed and database checks
 
@@ -107,7 +109,7 @@ reuse clearance. See [source research](../docs/source-research.md).
 The database model and constraint decisions are in [data-model.md](../docs/data-model.md).
 No domain routes are enabled yet; James should continue to use the draft API mocks.
 
-Default `uv run pytest` runs smoke tests and **skips** the 13 PostgreSQL integration
+Default `uv run pytest` runs smoke/parser/HTTP/CLI tests and **skips** the 20 PostgreSQL integration
 cases unless `TEST_DATABASE_URL` is provided. To run everything on a disposable
 database, from the repository root:
 

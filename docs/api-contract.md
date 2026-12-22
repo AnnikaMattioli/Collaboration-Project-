@@ -5,7 +5,7 @@ All other endpoints below are **planned**; they currently return HTTP 404, inclu
 IDs that appear in these examples. Examples are synthetic fixtures, not live news,
 verified outlets or political ratings. Agree changes together before implementation.
 
-Phase 2 adds persistence and metadata seeds only; endpoint implementation status is
+Phase 2 adds persistence and metadata seeds; Phase 3 adds manual ingestion. Endpoint status is
 unchanged. Ten outlet metadata records are seeded; only LSE and Global Voices UK are
 eligible for the metadata-only prototype, with eight candidates inactive. See
 [data model](data-model.md) and [source research](source-research.md).
